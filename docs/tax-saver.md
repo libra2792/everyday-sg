@@ -30,6 +30,10 @@ Internal notes for the "Pay less income tax, legally" guide and the tax savings 
 - Compressed from 53 MB to 4.4 MB with fast start.
 - Checked one frame per second for personal data: NRICs, contact details, account numbers, amounts and QR codes are blurred throughout.
 
+## How it was deployed
+
+On 18 Dec 2026 the built `dist/` folder was uploaded straight to the Netlify site `everydaysg` (deploy `6b254f45ed10520f2375fecd`), not built from git. Netlify's build settings point at its own hosted git repository (branch `main`), not GitHub. A later push of older code to that repository would replace this deploy, so merge this branch into whichever repository Netlify builds from before the next push.
+
 ## Known limits and decisions
 
 - Shipped "as is" on 18 Dec 2026, including the OCBC-only SRS video, labelled as an example. DBS and UOB screens differ.
