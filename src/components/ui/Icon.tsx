@@ -106,6 +106,7 @@ import {
   NotebookPen,
   Package,
   Percent,
+  CirclePlay,
   Pill,
   Plane,
   Quote,
@@ -231,6 +232,7 @@ export type IconName =
   | 'notebook-pen'
   | 'package'
   | 'percent'
+  | 'circle-play'
   | 'pill'
   | 'plane'
   | 'quote'
@@ -357,6 +359,7 @@ const ICONS: Record<IconName, LucideComponent> = {
   'notebook-pen': NotebookPen,
   'package': Package,
   'percent': Percent,
+  'circle-play': CirclePlay,
   'pill': Pill,
   'plane': Plane,
   'quote': Quote,

@@ -24,10 +24,9 @@ export const TAX_RELIEF_CATEGORIES: ChecklistItem[] = [
   { id: 'grandparent', text: 'Grandparent Caregiver Relief', essential: false, group: 'Reliefs to review' },
   { id: 'cpf', text: 'CPF Relief (employee contributions) and CPF Cash Top-up Relief', essential: false, group: 'Reliefs to review' },
   { id: 'srs', text: 'Supplementary Retirement Scheme (SRS) Relief', essential: false, group: 'Reliefs to review' },
+  { id: 'ptr', text: 'Parenthood Tax Rebate (year after a birth or adoption)', essential: false, group: 'Reliefs to review' },
   { id: 'life', text: 'Life Insurance Relief', essential: false, group: 'Reliefs to review' },
-  { id: 'course', text: 'Course Fees Relief', essential: false, group: 'Reliefs to review' },
   { id: 'nsman', text: 'NSman Relief (self, wife or parent)', essential: false, group: 'Reliefs to review' },
-  { id: 'fdw', text: 'Foreign Domestic Worker Levy Relief', essential: false, group: 'Reliefs to review' },
   { id: 'donations', text: 'Donations to approved institutions (tax deduction)', essential: false, group: 'Reliefs to review' },
 ];
 

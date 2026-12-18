@@ -11,6 +11,9 @@ import { categoryTile } from '@/components/GuideCard';
 import { Figure } from '@/components/figures/Figures';
 import { Illustration } from '@/components/Illustration';
 import { ParentSupport } from '@/components/ParentSupport';
+import { TaxStrategies } from '@/components/TaxStrategies';
+import { TaxVideoGrid } from '@/components/TaxVideos';
+import { TAX_YEAR } from '@/lib/tax';
 import { GuideLinkCard, ToolTile, TrailBar, type FromRef } from '@/components/LinkTiles';
 import { QuickCheck } from '@/components/QuickCheck';
 import { SaveButton } from '@/components/SaveButton';
@@ -86,6 +89,8 @@ export function GuidePage() {
   const from: FromRef = { title: guide.title, path: `/guides/${guide.id}`, kind: 'guide' };
   const figure = result?.figure ?? extras?.figure;
   const showParentSupport = guide.categoryId === 'parenting';
+  const showTaxSaving = guide.id === 'pay-less-income-tax';
+  const daysLeft = Math.ceil((new Date(`${TAX_YEAR.deadline}T23:59:59+08:00`).getTime() - Date.now()) / 86400000);
 
   const addReminder = () => {
     addTask({ title: `Work through “${guide.title}”`, dueDate: isValidISODate(dueDate) ? dueDate : undefined, path: `/guides/${guide.id}`, source: 'guide' });
@@ -100,6 +105,7 @@ export function GuidePage() {
     ...(figure ? [{ id: 'how', label: 'How it works' }] : []),
     { id: 'steps', label: 'Steps' },
     ...(showParentSupport ? [{ id: 'support', label: 'Support for parents' }] : []),
+    ...(showTaxSaving ? [{ id: 'watch', label: 'Watch how' }, { id: 'every-relief', label: 'Every relief and move' }] : []),
     { id: 'prepare', label: 'Prepare' },
     { id: 'tools', label: 'Run the numbers' },
     { id: 'reading', label: 'Keep reading' },
@@ -258,6 +264,25 @@ export function GuidePage() {
             <SectionHead id="support" icon="gift" title="Leave, grants and subsidies for parents" lede="All schemes in one place" />
             <ParentSupport />
           </section>
+        )}
+
+        {/* How-to videos and the full list of reliefs and moves */}
+        {showTaxSaving && (
+          <>
+            <section id="watch" aria-labelledby="watch-h" className="scroll-mt-24">
+              <SectionHead id="watch" icon="circle-play" title="Watch how: make each move before 31 December" lede="Silent recordings, steps written out" />
+              {daysLeft > 0 && (
+                <p className="mb-3 rounded-md bg-clay-100 px-3.5 py-2.5 text-[14px] text-ink">
+                  <span className="font-semibold text-clay-700">{daysLeft === 1 ? '1 day' : `${daysLeft} days`} left</span> in {TAX_YEAR.incomeYear}. Most of these take under five minutes, but bank and CPF cut-offs can fall before 31 December.
+                </p>
+              )}
+              <TaxVideoGrid />
+            </section>
+            <section id="every-relief" aria-labelledby="every-relief-h" className="scroll-mt-24">
+              <SectionHead id="every-relief" icon="list-checks" title="Every relief and move" lede="For income earned in 2026" />
+              <TaxStrategies />
+            </section>
+          </>
         )}
 
         {/* Prepare + watch out */}

@@ -12,6 +12,8 @@ import type { Source } from './types';
  * confirm current requirements on the agency's own website.
  */
 const CHECKED = '2026-10-24';
+/** Tax relief pages read for the tax savings guide and calculator. */
+const TAX_CHECKED = '2026-12-18';
 
 export const SOURCES: Source[] = [
   // ---- Portals (as provided in the product brief) ------------------------------------
@@ -57,7 +59,13 @@ export const SOURCES: Source[] = [
   { id: 'iras-filing', agency: 'IRAS', title: 'Understanding my income tax filing', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/understanding-my-income-tax-filing', check: 'link', checkedOn: CHECKED },
   { id: 'iras-file', agency: 'IRAS', title: 'File income tax return (digital service)', url: 'https://www.iras.gov.sg/digital-services/employees/file-income-tax-return', check: 'link', checkedOn: CHECKED },
   { id: 'iras-mytax', agency: 'IRAS', title: 'Managing your myTax Portal account', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/managing-mytax-portal-account', check: 'link', checkedOn: CHECKED },
-  { id: 'iras-srs', agency: 'IRAS', title: 'SRS contributions and tax relief', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/supplementary-retirement-scheme-(srs)-relief', check: 'link', checkedOn: CHECKED },
+  { id: 'iras-srs', agency: 'IRAS', title: 'SRS contributions and tax relief', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/supplementary-retirement-scheme-(srs)-relief', check: 'content', checkedOn: TAX_CHECKED },
+  { id: 'iras-relief-list', agency: 'IRAS', title: 'All personal tax reliefs and the S$80,000 cap', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs', check: 'content', checkedOn: TAX_CHECKED },
+  { id: 'iras-cpf-topup', agency: 'IRAS', title: 'CPF Cash Top-up Relief', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-(cpf)-cash-top-up-relief', check: 'content', checkedOn: TAX_CHECKED },
+  { id: 'iras-cpf-self-employed', agency: 'IRAS', title: 'CPF relief for the self-employed', url: 'https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-(cpf)-relief-for-self-employed-employee-who-is-also-self-employed', check: 'content', checkedOn: TAX_CHECKED },
+  { id: 'iras-donations', agency: 'IRAS', title: 'Tax deductions for donations', url: 'https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions', check: 'content', checkedOn: TAX_CHECKED },
+  { id: 'cpf-topup-relief', agency: 'CPF Board', title: 'Conditions for tax relief on cash top-ups', url: 'https://www.cpf.gov.sg/service/article/what-are-the-conditions-for-me-to-enjoy-tax-relief-to-special-account-or-retirement-account', check: 'content', checkedOn: TAX_CHECKED },
+  { id: 'cpf-topup-limit', agency: 'CPF Board', title: 'Maximum amount of top-ups you can receive', url: 'https://www.cpf.gov.sg/service/article/what-is-the-maximum-amount-of-top-ups-i-can-receive', check: 'content', checkedOn: TAX_CHECKED },
 
   // ---- MOM -------------------------------------------------------------------------
   { id: 'mom-leave', agency: 'MOM', title: 'Leave — overview of entitlements', url: 'https://www.mom.gov.sg/employment-practices/leave', check: 'content', checkedOn: CHECKED },

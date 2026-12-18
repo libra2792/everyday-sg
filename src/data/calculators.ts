@@ -50,6 +50,18 @@ export const CALCULATORS: CalculatorMeta[] = [
     tags: ['baby', 'pregnancy', 'childcare', 'infant care', 'preschool', 'delivery', 'maternity'],
   },
   {
+    id: 'tax-savings',
+    kind: 'calculator',
+    name: 'Tax savings calculator',
+    shortName: 'Tax savings',
+    description: 'See how much income tax you could save on your 2026 income, which reliefs and year-end moves are worth it, and watch how to make them.',
+    categoryId: 'cpf-tax-retirement',
+    path: '/calculators/tax-savings',
+    icon: 'percent',
+    popular: true,
+    tags: ['tax', 'income tax', 'save tax', 'tax relief', 'SRS', 'CPF top-up', 'voluntary contribution', 'Parent Relief', 'NSman', 'Parenthood Tax Rebate', 'donation', 'self-employed', 'IRAS'],
+  },
+  {
     id: 'retirement',
     kind: 'calculator',
     name: 'Retirement projection',

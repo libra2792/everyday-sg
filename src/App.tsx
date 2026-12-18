@@ -21,6 +21,7 @@ const RetirementCalculator = lazy(() => import('./pages/calculators/RetirementCa
 const InsuranceCalculator = lazy(() => import('./pages/calculators/InsuranceCalculator'));
 const CaregivingCalculator = lazy(() => import('./pages/calculators/CaregivingCalculator'));
 const CarCalculator = lazy(() => import('./pages/calculators/CarCalculator'));
+const TaxSavingsCalculator = lazy(() => import('./pages/calculators/TaxSavingsCalculator'));
 const TaxPrepTool = lazy(() => import('./pages/tools/TaxPrepTool'));
 const AnnualAdminTool = lazy(() => import('./pages/tools/AnnualAdminTool'));
 
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/calculators/insurance" element={<InsuranceCalculator />} />
           <Route path="/calculators/caregiving" element={<CaregivingCalculator />} />
           <Route path="/calculators/car" element={<CarCalculator />} />
+          <Route path="/calculators/tax-savings" element={<TaxSavingsCalculator />} />
           <Route path="/tools/tax-prep" element={<TaxPrepTool />} />
           <Route path="/tools/annual-admin" element={<AnnualAdminTool />} />
           <Route path="/plan" element={<MyPlan />} />

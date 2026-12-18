@@ -286,6 +286,42 @@ describe('calculators recompute from inputs', () => {
     await waitFor(() => expect(within(results).getByText(/car costs more by/i)).toBeTruthy());
   });
 
+  it('tax savings: example saving, self-employed net trade income, NSman key appointment and a video dialog', async () => {
+    renderAt('/calculators/tax-savings');
+    expect(await screen.findByRole('heading', { level: 1, name: /tax savings calculator/i })).toBeTruthy();
+    const results = screen.getByRole('complementary', { name: /results/i });
+    // Example: S$96,000 salary, one parent, full SRS and S$8,000 CPF top-up → S$3,056 down to S$1,040.
+    await waitFor(() => expect(within(results).getAllByText('$2,016').length).toBeGreaterThan(0));
+    expect(within(results).getAllByText('$1,040').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Parent Relief').length).toBeGreaterThan(1);
+    fireEvent.click(screen.getByLabelText(/i am an nsman/i));
+    fireEvent.click(screen.getByLabelText(/key command or staff appointment/i));
+    expect(screen.getByText('$3,500')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText(/my own business/i));
+    for (const [id, value] of [['tax-income', 150000], ['tax-expenses', 30000]] as const) {
+      const input = document.getElementById(id) as HTMLInputElement;
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: String(value) } });
+      fireEvent.blur(input);
+    }
+    expect(screen.getByText('Net trade income')).toBeTruthy();
+    expect(screen.getAllByText('$120,000').length).toBeGreaterThan(0);
+    expect(screen.getByText(/voluntary cpf contribution \(self-employed\)/i)).toBeTruthy();
+    const watch = screen.getAllByRole('button', { name: /watch how/i });
+    expect(watch.length).toBeGreaterThan(3);
+    fireEvent.click(watch[0]);
+    expect(screen.getByText(/check your remaining cap/i)).toBeTruthy();
+  });
+
+  it('tax guide: watch-how videos and every relief and move', async () => {
+    renderAt('/guides/pay-less-income-tax');
+    expect(await screen.findByRole('heading', { level: 1, name: /pay less income tax/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /watch how/i })).toBeTruthy();
+    expect(document.querySelectorAll('video').length).toBe(4);
+    expect(screen.getAllByText('Course Fees Relief').length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Working Mother's Child Relief").length).toBeGreaterThan(0);
+  });
+
   it('tools: tax prep and annual admin render with persistent checklists', async () => {
     renderAt('/tools/tax-prep');
     expect(await screen.findByRole('heading', { level: 1, name: /tax preparation/i })).toBeTruthy();

@@ -10,8 +10,8 @@ It is **not a government website**, is not affiliated with any agency, and canno
 | --- | --- |
 | **Home** | Search, quick actions, life-stage selector, popular calculators, featured guides, personalised "Your next steps", "Due soon" tasks |
 | **Life Guides** | 41 guides across 12 categories in a card layout with a category illustration and short bullet points: at a glance (what it means, who it's for, when to act), a **"Your situation" quick check** (a few questions or numbers → a tailored pointer, reasons, and "do next" links that open a calculator pre-filled), the persistent checklist, a **"How it works" diagram** (timeline, gauge, price band, stacked bar, flowchart or comparison, many drawn from the answers), numbered steps, what to prepare, watch-outs, then **Run the numbers** (dark calculator tiles) and **Keep reading** (tinted guide cards), official links and sources |
-| **Calculators** | Household budget · Emergency fund and debt repayment · Housing affordability and mortgage · Baby and childcare budget · Retirement projection · Insurance needs organiser · Caregiving and eldercare cost planner · Car ownership total cost. Inputs show an indicative figure (an official median/average with its source and check date, or a labelled planning guide) with a one-tap **Use** button |
-| **Tools** | Annual tax preparation checklist (organiser + IRAS links; deliberately no tax-rate engine) · Annual life-admin checklist (8 sections) |
+| **Calculators** | Tax savings (with how-to videos) · Household budget · Emergency fund and debt repayment · Housing affordability and mortgage · Baby and childcare budget · Retirement projection · Insurance needs organiser · Caregiving and eldercare cost planner · Car ownership total cost. Inputs show an indicative figure (an official median/average with its source and check date, or a labelled planning guide) with a one-tap **Use** button |
+| **Tools** | Annual tax preparation checklist (organiser + IRAS links) · Annual life-admin checklist (8 sections) |
 | **My Plan** | Optional profile (7 broad questions), ranked next steps, dated tasks, checklist progress, JSON export/import, printable summary, one-click reset |
 | **Saved Items** | Bookmarked guides/calculators/tools and saved results snapshots |
 | **About** | Privacy statement, verification policy, full list of official sources with how/when each was checked |
@@ -30,7 +30,7 @@ It is **not a government website**, is not affiliated with any agency, and canno
 
 - `src/data/sources.ts` is the registry of official links. Each entry records how it was checked (`content` = page read, `link` = confirmed to exist, `unchecked`) and the date. Pages render these labels verbatim; nothing displays a verification date that was not actually recorded.
 - Guides carry `infoType` (`official` vs `general`) and an optional `reviewedOn` date. Guides without a review date are labelled as general guides to confirm with the agency.
-- Amounts, caps, eligibility rules, tax rates and deadlines are intentionally **not** hard-coded. The tax tool is an organiser with links rather than an estimator because the current IRAS rate tables could not be verified from the official source during build.
+- Amounts, caps, eligibility rules and deadlines are intentionally **not** hard-coded, with one exception: the tax savings calculator (`src/lib/tax.ts`) holds IRAS resident rates and relief amounts read from IRAS and CPF Board on 18 Dec 2026, for income earned in 2026. They must be rechecked every February; see `docs/tax-saver.md`.
 - `src/data/benchmarks.ts` holds the indicative figures shown under calculator inputs. Each is either a `statistic` (an official published figure, with `sourceId` and the `checkedOn` date it was read, e.g. SingStat household income 2025, MOM median income 2025, SingStat Household Expenditure Survey 2023, HDB median resale prices 3Q 2026, ECDA fee caps, LTA COE results) or a `guide` (a rule of thumb or typical range, labelled "Planning guide" on screen). A test fails if a statistic lacks a checked source.
 
 ## Tech stack
@@ -182,8 +182,7 @@ None are required. The site is entirely static and all user data stays in the br
 
 ## Known limitations (first version)
 
-- Calculators are educational estimates. They do not model HDB/MAS loan rules, grants, lender approval, CPF LIFE payouts, tax rates or subsidy eligibility; they link to the official tools instead.
-- The tax tool has no numerical tax estimator (the IRAS rate table could not be verified from the official page at build time); it organises documents and links to IRAS.
+- Calculators are educational estimates. They do not model HDB/MAS loan rules, grants, lender approval, CPF LIFE payouts or subsidy eligibility; they link to the official tools instead. The tax savings calculator models resident rates and common reliefs only (see `docs/tax-saver.md`).
 - Guides marked "General guide — not yet reviewed against official sources" should be reviewed against the linked agency pages before a public launch; 10 guides were reviewed against their sources on 24 Oct 2026.
 - Data lives only in the current browser; cross-device sync requires the JSON export/import.
 - Indicative figures in calculators are a snapshot: statistics carry the date they were read and will age (COE premiums move fortnightly; income and expenditure surveys are published yearly or less often). Update `src/data/benchmarks.ts` when you refresh them.

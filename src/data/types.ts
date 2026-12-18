@@ -14,7 +14,7 @@ export type CategoryId =
 
 export type LifeStageId = 'starting-out' | 'building' | 'family' | 'midlife' | 'later-life';
 
-export type CalculatorId = 'budget' | 'emergency-debt' | 'housing' | 'baby' | 'retirement' | 'insurance' | 'caregiving' | 'car';
+export type CalculatorId = 'budget' | 'emergency-debt' | 'housing' | 'baby' | 'retirement' | 'insurance' | 'caregiving' | 'car' | 'tax-savings';
 
 export type ToolId = 'tax-prep' | 'annual-admin';
 

@@ -1,5 +1,21 @@
-import type { GuideExtras } from '../types';
+import type { FigureSpec, GuideExtras } from '../types';
 import { guide, num, official, sgd, tool } from '@/lib/quick';
+import { TAX_BANDS, topRate } from '@/lib/tax';
+
+const BAND_LABELS = ['Up to S$20k', 'S$20k to 30k', 'S$30k to 40k', 'S$40k to 80k', 'S$80k to 120k', 'S$120k to 160k', 'S$160k to 200k', 'S$200k to 240k', 'S$240k to 280k', 'S$280k to 320k', 'S$320k to 500k', 'S$500k to 1m', 'Above S$1m'];
+
+/** What S$1,000 of relief saves in each band of chargeable income; the band you are in is highlighted. */
+function rateFigure(chargeable: number): FigureSpec {
+  const you = chargeable < 0 ? -1 : TAX_BANDS.findIndex(([top]) => chargeable <= top);
+  return {
+    type: 'band',
+    max: 240,
+    unit: 'sgd',
+    bars: TAX_BANDS.map(([, rate], i) => ({ label: `${BAND_LABELS[i]}${i === you ? ' (you)' : ''}`, value: Math.round(rate * 1000), strong: i === you })),
+    caption: 'What S$1,000 of relief saves you, by chargeable income (income after reliefs). Resident rates from YA 2024 onwards, IRAS.',
+    aria: 'Bar chart of tax saved per S$1,000 of relief, from S$0 below S$20,000 of chargeable income to S$240 above S$1 million.',
+  };
+}
 
 export const CPF_EXTRAS: Record<string, GuideExtras> = {
   'cpf-basics': {
@@ -140,7 +156,7 @@ export const CPF_EXTRAS: Record<string, GuideExtras> = {
       intro: 'Your employment type decides how much IRAS already has. Three answers list what you still need to gather.',
       fields: [
         { id: 'work', label: 'Your income is from', type: 'choice', options: [{ value: 'ais', label: 'An employer on the Auto-Inclusion Scheme' }, { value: 'nonais', label: 'An employer not on AIS' }, { value: 'self', label: 'Self-employment or freelance' }], default: 'ais' },
-        { id: 'reliefs', label: 'Reliefs you might claim', type: 'choice', options: [{ value: 'none', label: 'None that I know of' }, { value: 'some', label: 'Parent, child, course fees, CPF top-ups, donations' }, { value: 'unsure', label: 'Not sure' }], default: 'unsure' },
+        { id: 'reliefs', label: 'Reliefs you might claim', type: 'choice', options: [{ value: 'none', label: 'None that I know of' }, { value: 'some', label: 'Parent, child, CPF top-ups, SRS, donations' }, { value: 'unsure', label: 'Not sure' }], default: 'unsure' },
         { id: 'nfs', label: 'Received a No-Filing Service notice?', type: 'choice', options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'unsure', label: 'Not sure' }], default: 'unsure' },
       ],
       evaluate: (a) => {
@@ -148,16 +164,16 @@ export const CPF_EXTRAS: Record<string, GuideExtras> = {
         if (a.work === 'ais') why.push('Your employer submits your income to IRAS; you only confirm it and add anything else (rental, side income) and reliefs.');
         if (a.work === 'nonais') why.push('You need the IR8A from your employer and must enter the income yourself.');
         if (a.work === 'self') why.push('Keep a simple income and expense record; you declare net profit, and MediSave contributions are compulsory on it.');
-        if (a.reliefs === 'some') why.push('Gather the proof: parent relief needs the parent’s details, course fees need receipts, CPF top-ups and donations are usually auto-included but check they appear.');
-        if (a.reliefs === 'unsure') why.push('Run through IRAS’s relief list once; parent, spouse, child and course-fee reliefs are the ones most often missed.');
+        if (a.reliefs === 'some') why.push('Gather the proof: parent relief needs the parent’s details; CPF top-ups, SRS and donations are usually auto-included but check they appear.');
+        if (a.reliefs === 'unsure') why.push('Run through IRAS’s relief list once; parent, spouse, child and working mother’s reliefs are the ones most often missed. Course Fees Relief ended from YA 2026.');
         if (a.nfs === 'yes') why.push('No-Filing Service: check the pre-filled figures and reliefs on myTax Portal; you only act if something is wrong or missing.');
         else why.push('Filing opens on 1 March; the e-filing deadline is 18 April. The Notice of Assessment follows from May, and payment is due within a month unless you use GIRO.');
         return {
           label: 'Pointer',
           verdict: a.nfs === 'yes' ? 'Check, do not file' : a.work === 'self' ? 'Prepare your income record' : 'Confirm income, add reliefs',
           why,
-          next: [tool('tax-prep', 'The document checklist, saved in this browser.'), official('iras-filing', 'How filing works and the dates.'), guide('freelance-variable-income', 'Setting money aside for tax when income varies.')],
-          fine: 'This site has no tax calculator on purpose; rates and reliefs change and IRAS’s own calculator is the authority.',
+          next: [tool('tax-prep', 'The document checklist, saved in this browser.'), tool('tax-savings', 'What reliefs and top-ups save you.'), official('iras-filing', 'How filing works and the dates.'), guide('freelance-variable-income', 'Setting money aside for tax when income varies.')],
+          fine: 'IRAS computes the actual assessment; the tax savings calculator is an estimate from your own answers.',
         };
       },
     },
@@ -167,6 +183,57 @@ export const CPF_EXTRAS: Record<string, GuideExtras> = {
       caption: 'The yearly rhythm of personal income tax in Singapore. Most of the work is in the first six weeks of the year, before the portal opens.',
       aria: 'Timeline of the tax year from gathering documents in January to payment after the Notice of Assessment.',
     },
+  },
+
+  'pay-less-income-tax': {
+    quick: {
+      intro: 'Three answers give your likely top tax rate and the moves worth looking at. The calculator then opens with them filled in.',
+      fields: [
+        { id: 'income', label: 'Your yearly income, before CPF', type: 'money', default: 60000, help: 'Salary, bonus and allowances. Self-employed: net profit.' },
+        { id: 'support', label: 'Who do you support?', type: 'choice', options: [{ value: 'none', label: 'Nobody' }, { value: 'parents', label: 'Parents or grandparents' }, { value: 'kids', label: 'Children' }, { value: 'both', label: 'Both' }], default: 'parents' },
+        { id: 'lock', label: 'Could you leave some money untouched until retirement?', type: 'choice', options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'unsure', label: 'Not sure' }], default: 'unsure' },
+      ],
+      evaluate: (a) => {
+        const income = num(a.income);
+        const chargeable = Math.max(0, income - Math.min(income, 102000) * 0.2 - 1000);
+        const rate = topRate(chargeable);
+        const parents = a.support === 'parents' || a.support === 'both';
+        const kids = a.support === 'kids' || a.support === 'both';
+        const why: string[] = [];
+        let verdict: string;
+        if (rate === 0) {
+          verdict = 'You may already pay little or no tax';
+          why.push('At this income your chargeable income is likely under S$20,000, which is taxed at 0%.');
+          why.push('Top-ups would not save you tax. Only top up CPF if you want the retirement savings.');
+        } else {
+          why.push(`Your likely top rate is ${Math.round(rate * 1000) / 10}%, so each S$1,000 of relief saves about ${sgd(rate * 1000)}.`);
+          if (parents) why.push(`Parent Relief is S$5,500 to S$9,000 per parent, worth ${sgd(5500 * rate)} to ${sgd(9000 * rate)} to you.`);
+          if (kids) why.push("Child relief is S$4,000 per child. Working mothers can claim Working Mother's Child Relief on top.");
+          if (a.lock === 'yes') why.push(`A full SRS deposit of S$15,300 would save about ${sgd(15300 * rate)}, if made by 31 December.`);
+          if (a.lock === 'no') why.push('Skip SRS and CPF top-ups. Locking away money you need costs more than the tax saved.');
+          if (a.lock === 'unsure') why.push('If you are unsure about locking money away, start with a small CPF top-up or none at all.');
+          verdict = parents || kids ? (a.lock === 'yes' ? 'Claim your family reliefs, then top up' : 'Claim your family reliefs first') : a.lock === 'yes' ? 'Top-ups are your main lever' : 'Little to do this year, and that is fine';
+        }
+        const lockIn = a.lock === 'yes';
+        return {
+          label: 'Pointer',
+          verdict,
+          why,
+          stats: [
+            { label: 'Likely top rate', value: `${Math.round(rate * 1000) / 10}%` },
+            { label: 'Saved per S$1,000 of relief', value: sgd(rate * 1000) },
+          ],
+          next: [
+            tool('tax-savings', 'Your saving, move by move, with how-to videos.', { income, parents: parents ? 1 : 0, kids: kids ? 1 : 0, srs: lockIn ? 15300 : 0, cpfself: lockIn ? 8000 : 0 }),
+            official('iras-relief-list', 'Every relief on IRAS.'),
+            guide('tax-filing-prep', 'Claiming the reliefs when you file.'),
+          ],
+          fine: 'An estimate for a salaried citizen under 55, from your own answers. IRAS computes the actual assessment.',
+          figure: rateFigure(chargeable),
+        };
+      },
+    },
+    figure: rateFigure(-1),
   },
 
   'start-investing': {

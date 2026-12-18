@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { usePersistentState } from '@/lib/usePersistentState';
 import { sgd } from '@/lib/format';
 import { isValidISODate } from '@/lib/dates';
@@ -46,7 +47,8 @@ export default function TaxPrepTool() {
   const listId = `tool-tax-prep-${ya}`;
   const completion = listCompletion(listId, TAX_ALL_ITEMS.map((i) => i.id));
   const totalIncome = Object.values(state.incomes).reduce((s, v) => s + Math.max(0, v || 0), 0);
-  const totalReliefs = Object.values(state.reliefs).reduce((s, v) => s + Math.max(0, v || 0), 0);
+  // Only reliefs still on the list count; amounts saved earlier for lapsed reliefs (Course Fees, FDW Levy) are ignored.
+  const totalReliefs = TAX_RELIEF_CATEGORIES.reduce((s, rel) => s + Math.max(0, state.reliefs[rel.id] || 0), 0);
   const estimatedChargeable = Math.max(0, totalIncome - totalReliefs);
   const existingTask = tasks.find((t) => t.source === 'tax' && t.title.includes(`YA ${ya}`) && !t.done);
 
@@ -67,12 +69,13 @@ export default function TaxPrepTool() {
       id="tax-prep"
       onReset={handleReset}
       sourceIds={['iras-filing', 'iras-file', 'iras-reliefs', 'iras-rates', 'iras-mytax']}
-      relatedGuides={['tax-filing-prep', 'freelance-variable-income', 'cpf-basics']}
+      relatedGuides={['tax-filing-prep', 'pay-less-income-tax', 'freelance-variable-income']}
       intro="Organise the documents, review the relief categories that may apply, and track what is done for the Year of Assessment you are preparing. IRAS determines the actual assessment; this tool keeps you organised and links you to the right place."
       caveat={
         <>
-          Everyday SG does not estimate tax payable, and it does not store tax rates, relief amounts or deadlines, because IRAS changes them. The organiser below only adds up figures you enter. Use{' '}
-          <ExternalLink href={SOURCE_MAP['iras-rates'].url}>IRAS's tax rates page</ExternalLink> and the calculators in myTax Portal for the actual numbers.
+          This organiser only adds up figures you enter; it does not apply caps or rates. To see what reliefs and year-end top-ups save you, use the{' '}
+          <Link to="/calculators/tax-savings" className="link">tax savings calculator</Link>. IRAS computes the actual assessment; see{' '}
+          <ExternalLink href={SOURCE_MAP['iras-rates'].url}>IRAS's tax rates page</ExternalLink>.
         </>
       }
       assumptions={
@@ -134,7 +137,7 @@ export default function TaxPrepTool() {
             <NumberField key={rel.id} label={rel.text.replace(/\s*\(.*\)\s*/g, '')} prefix="S$" step={100} value={state.reliefs[rel.id] ?? 0} onChange={(v) => setState((s) => ({ ...s, reliefs: { ...s.reliefs, [rel.id]: v } }))} />
           ))}
         </div>
-        <TextField label="Notes for next year" value={state.notes} onChange={(v) => setState((s) => ({ ...s, notes: v }))} placeholder="e.g. Keep course fee receipts in the tax folder; decide on SRS by November." maxLength={500} />
+        <TextField label="Notes for next year" value={state.notes} onChange={(v) => setState((s) => ({ ...s, notes: v }))} placeholder="e.g. Keep donation receipts in the tax folder; decide on SRS and CPF top-ups by 1 December." maxLength={500} />
       </InputGroup>
     </CalculatorShell>
   );
