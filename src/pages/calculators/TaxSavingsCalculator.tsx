@@ -106,7 +106,7 @@ export default function TaxSavingsCalculator() {
         onReset={reset}
         intro={`How much income tax you could save on your ${TAX_YEAR.incomeYear} income, which moves are worth it, and how to make them.`}
         sourceIds={['iras-rates', 'iras-relief-list', 'iras-srs', 'iras-cpf-topup', 'cpf-topup-relief', 'cpf-topup-limit', 'iras-cpf-self-employed', 'iras-donations']}
-        relatedGuides={['pay-less-income-tax', 'tax-filing-prep', 'freelance-variable-income']}
+        relatedGuides={['pay-less-income-tax', 'freelance-variable-income']}
         headline={[
           { label: 'You could save', value: sgd(r.totalSaving) },
           { label: 'Tax after', value: sgd(r.taxPayable) },

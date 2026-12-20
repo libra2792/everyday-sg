@@ -53,4 +53,6 @@ The live site is the Netlify project `everyday-sg` (https://everyday-sg.netlify.
 
 ## Removed
 
+- The "File income tax without the scramble" guide (`tax-filing-prep`) was removed on 20 Dec 2026 so people do not confuse it with "Pay less income tax, legally", matching the change made on the `everydaysg` project. Its links now point to the tax savings guide or the tax prep checklist tool, and `/guides/tax-filing-prep` redirects to `/guides/pay-less-income-tax`.
+
 - Course Fees Relief (ended from YA 2026) and Foreign Domestic Worker Levy Relief (ended from YA 2025) were taken out of the tax prep checklist and quick checks. Amounts users saved earlier for them are ignored.

@@ -69,7 +69,7 @@ export default function TaxPrepTool() {
       id="tax-prep"
       onReset={handleReset}
       sourceIds={['iras-filing', 'iras-file', 'iras-reliefs', 'iras-rates', 'iras-mytax']}
-      relatedGuides={['tax-filing-prep', 'pay-less-income-tax', 'freelance-variable-income']}
+      relatedGuides={['pay-less-income-tax', 'freelance-variable-income']}
       intro="Organise the documents, review the relief categories that may apply, and track what is done for the Year of Assessment you are preparing. IRAS determines the actual assessment; this tool keeps you organised and links you to the right place."
       caveat={
         <>

@@ -46,11 +46,11 @@ const RULES: Rule[] = [
   { when: (p) => p.housing === 'hdb-owner' || p.housing === 'private-owner', reason: 'You own your home', guides: ['renovation-and-moving', 'annual-life-admin'], priority: 3 },
 
   // Employment
-  { when: (p) => p.employment === 'self-employed', reason: 'You are self-employed', guides: ['freelance-variable-income', 'tax-filing-prep'], calculators: ['tax-prep'], priority: 2 },
+  { when: (p) => p.employment === 'self-employed', reason: 'You are self-employed', guides: ['freelance-variable-income', 'pay-less-income-tax'], calculators: ['tax-prep'], priority: 2 },
   { when: (p) => p.employment === 'between-jobs', reason: 'You are between jobs', guides: ['retrenchment-and-job-loss', 'emergency-fund'], calculators: ['emergency-debt'], priority: 1 },
   { when: (p) => p.employment === 'retired', reason: 'You are retired', guides: ['retirement-income-cpf-life', 'advance-care-planning', 'healthcare-navigation'], priority: 2 },
   { when: (p) => p.employment === 'studying', reason: 'You are studying', guides: ['build-a-budget', 'account-security'], calculators: ['budget'], priority: 3 },
-  { when: (p) => p.employment === 'employed', reason: 'Annual essentials for employees', guides: ['tax-filing-prep', 'cpf-basics'], priority: 4 },
+  { when: (p) => p.employment === 'employed', reason: 'Annual essentials for employees', guides: ['pay-less-income-tax', 'cpf-basics'], priority: 4 },
 
   // Age
   { when: (p) => p.ageRange === '18-24', reason: 'Good foundations in your twenties', guides: ['build-a-budget', 'emergency-fund', 'account-security'], priority: 3 },

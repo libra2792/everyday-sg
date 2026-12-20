@@ -154,7 +154,7 @@ export const CAREERS_GUIDES: Guide[] = [
     eligibility: ['MediSave requirements depend on age and net trade income (CPF Board, IRAS)'],
     officialLinks: ['cpf-healthcare', 'iras-filing', 'iras-srs', 'mom'],
     relatedCalculators: ['budget', 'emergency-debt', 'insurance', 'tax-savings', 'tax-prep'],
-    relatedGuides: ['emergency-fund', 'tax-filing-prep', 'pay-less-income-tax', 'insurance-basics'],
+    relatedGuides: ['emergency-fund', 'pay-less-income-tax', 'insurance-basics'],
     checklist: [
       { id: 'account', text: 'Open a separate business account', essential: true },
       { id: 'salary', text: 'Set a fixed monthly transfer to personal spending', essential: true },

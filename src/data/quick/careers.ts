@@ -181,7 +181,7 @@ export const CAREERS_EXTRAS: Record<string, GuideExtras> = {
           next: [
             tool('emergency-debt', ess > 0 ? 'Opens with six months of your essentials as the target.' : 'Size the buffer.', ess > 0 ? { ess, months: 6 } : undefined),
             tool('budget', salary > 0 ? 'Opens with the steady salary as income.' : 'Budget on the steady salary, not the best month.', salary > 0 ? { income: salary } : undefined),
-            guide('tax-filing-prep', 'What self-employed filing needs.'),
+            tool('tax-prep', 'Organise what self-employed filing needs.'),
           ],
           fine: 'A smoothing method, not tax advice. IRAS and CPF Board set the self-employed obligations.',
           figure:

@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { Home } from './pages/Home';
 import { Guides } from './pages/Guides';
@@ -40,6 +40,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/guides" element={<Guides />} />
+          {/* The filing guide was folded into the tax savings guide; keep old links working. */}
+          <Route path="/guides/tax-filing-prep" element={<Navigate to="/guides/pay-less-income-tax" replace />} />
           <Route path="/guides/:guideId" element={<GuidePage />} />
           <Route path="/calculators" element={<Calculators />} />
           <Route path="/calculators/budget" element={<BudgetCalculator />} />
