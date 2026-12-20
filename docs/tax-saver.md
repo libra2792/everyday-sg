@@ -32,7 +32,9 @@ Internal notes for the "Pay less income tax, legally" guide and the tax savings 
 
 ## How it was deployed
 
-On 18 Dec 2026 the built `dist/` folder was uploaded straight to the Netlify site `everydaysg` (deploy `6b254f45ed10520f2375fecd`), not built from git. Netlify's build settings point at its own hosted git repository (branch `main`), not GitHub. A later push of older code to that repository would replace this deploy, so merge this branch into whichever repository Netlify builds from before the next push.
+The live site is the Netlify project `everyday-sg` (https://everyday-sg.netlify.app). It builds automatically from `main` of `libra2792/everyday-sg` on GitHub; the merge on 20 Dec 2026 (commit `c38b01c`) published this feature. To deploy, merge to `main`.
+
+`.netlify/state.json` links the repo to that project. It used to point at a different project, `everydaysg` (https://everydaysg.netlify.app), which builds from Netlify's own hosted git and is not the live site. A manual upload on 18 Dec 2026 went there by mistake and was later replaced by another deploy to that project.
 
 ## Known limits and decisions
 
